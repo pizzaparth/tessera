@@ -1,0 +1,852 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tessera — Ideation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&display=swap">
+<style>
+@page { size:1920px 1080px; margin:0; }
+html,body { margin:0; padding:0; background:#FFFFFF; }
+section { width:1920px; height:1080px; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+x-icon, x-shape, x-connector { display:block; }
+@media screen { body { display:flex; flex-direction:column; gap:24px; align-items:center; background:#EDEDED; padding:24px 0; } section { box-shadow:0 2px 12px rgba(0,0,0,.15); } }
+section { background:#FFFFFF; color:#000000; font-family:'Inter', Arial, sans-serif; padding:128px 128px 160px; box-sizing:border-box; display:flex; flex-direction:column; }
+
+.eyebrow { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#BE185D; margin:0 0 20px 0; }
+.title { font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1.05; letter-spacing:-1.5px; margin:0; color:#000000; }
+.body { font-size:32px; line-height:1.35; margin:0; color:#000000; }
+.small { font-size:24px; line-height:1.35; margin:0; color:#000000; }
+.strong { font-weight:700; }
+.muted { color:#5C5C5C; }
+.accent { color:#BE185D; }
+.big { font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; font-weight:700; letter-spacing:-4px; line-height:1; margin:0; color:#000000; }
+.h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0; color:#000000; }
+
+.foot { position:absolute; bottom:64px; font-size:24px; margin:0; color:#5C5C5C; }
+.foot-l { left:128px; width:800px; }
+.foot-r { left:1592px; width:200px; text-align:right; }
+
+.rise{}
+@keyframes rise { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+/* cover */
+.cover-row { display:flex; align-items:center; justify-content:space-between; flex:1; }
+.cover-text { width:860px; display:flex; flex-direction:column; }
+.cover-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:200px; font-weight:700; letter-spacing:-8px; line-height:0.95; margin:0 0 28px 0; color:#000000; }
+.cover-sub { font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:500; line-height:1.15; margin:0 0 28px 0; color:#000000; }
+.cover-art { width:760px; height:760px; }
+
+/* problem */
+.prob-row { display:flex; gap:96px; margin-top:64px; }
+.prob-stat { width:560px; display:flex; flex-direction:column; gap:20px; }
+.chart { position:relative; width:1008px; height:560px; }
+
+/* literature */
+.lit-row { display:flex; gap:96px; margin-top:56px; align-items:flex-start; }
+.bars { position:relative; width:760px; height:580px; }
+.matrix { width:808px; display:flex; flex-direction:column; }
+.mx { display:grid; grid-template-columns:300px 127px 127px 127px 127px; }
+.mh { font-size:24px; font-weight:700; margin:0; padding:0 0 16px 0; text-align:center; border-bottom:3px solid #000000; }
+.mh-first { text-align:left; }
+.mf { font-size:24px; margin:0; padding:26px 0; border-bottom:2px solid #DADADA; }
+.mc { display:flex; align-items:center; justify-content:center; border-bottom:2px solid #DADADA; }
+.mc-tick { width:36px; height:36px; color:#000000; }
+.mc-tick-hot { width:40px; height:40px; color:#BE185D; }
+.mc-no { font-size:24px; margin:0; color:#5C5C5C; }
+
+/* objectives */
+.obj-row { display:flex; gap:64px; margin-top:56px; }
+.obj { flex:1; display:flex; flex-direction:column; gap:12px; border-top:4px solid #000000; padding-top:20px; }
+.obj-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1; margin:0; color:#BE185D; }
+.kpi-label { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin:auto 0 16px 0; color:#000000; }
+.kpi-row { display:flex; gap:64px; }
+.kpi { flex:1; display:flex; flex-direction:column; gap:12px; }
+
+/* scope */
+.scope-row { display:flex; gap:120px; margin-top:40px; align-items:center; }
+.disc { position:relative; width:580px; height:580px; }
+.disc-text { position:absolute; left:100px; top:130px; width:380px; display:flex; flex-direction:column; gap:18px; }
+.disc-label { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin:0 0 6px 0; color:#FF7EB6; }
+.disc-item { font-size:32px; line-height:1.2; margin:0; color:#FFFFFF; }
+.scope-side { width:860px; display:flex; flex-direction:column; gap:20px; }
+.out-item { display:flex; align-items:center; gap:24px; }
+.out-dot { width:28px; height:28px; background:#FFFFFF; border:3px dashed #5C5C5C; }
+.for-row { display:flex; align-items:center; gap:24px; margin-top:44px; padding-top:32px; border-top:3px solid #000000; }
+.for-icon { width:56px; height:56px; color:#BE185D; }
+
+.sc-row { display:flex; align-items:flex-start; margin-top:48px; }
+.sc-row-later { display:flex; align-items:flex-start; margin-top:40px; }
+.sc-side { width:288px; display:flex; flex-direction:column; gap:6px; padding-top:44px; }
+.sc-main { width:1376px; display:flex; flex-direction:column; gap:14px; }
+.sc-tiles { position:relative; width:1376px; height:160px; }
+.sc-icon { position:absolute; top:46px; width:56px; height:56px; color:#000000; }
+.sc-caps { display:grid; grid-template-columns:344px 344px 344px 344px; }
+.sc-cap { font-size:32px; font-weight:700; line-height:1.2; margin:0; text-align:center; color:#000000; }
+.sc-cap-later { font-size:32px; line-height:1.2; margin:0; text-align:center; color:#5C5C5C; }
+.sc-for { display:flex; align-items:center; gap:24px; margin-top:auto; padding-top:28px; border-top:3px solid #000000; }
+
+.sv-row { display:flex; justify-content:space-between; align-items:flex-start; margin-top:40px; }
+.sv-col { width:760px; display:flex; flex-direction:column; gap:20px; }
+.sv-head { display:flex; align-items:center; gap:20px; }
+.sv-tag { font-size:24px; font-weight:700; margin:0; padding:4px 16px; border-radius:24px; background:#000000; color:#FFFFFF; }
+.sv-tag-later { font-size:24px; font-weight:700; margin:0; padding:2px 14px; border-radius:24px; border:2px dashed #BE185D; color:#BE185D; }
+.sv-art { position:relative; width:760px; height:300px; }
+.sv-icon { position:absolute; width:48px; height:48px; color:#000000; }
+.sv-icon-later { position:absolute; width:48px; height:48px; color:#5C5C5C; }
+.sv-legend { display:grid; grid-template-columns:380px 380px; row-gap:16px; }
+.sv-item { display:flex; align-items:center; gap:14px; }
+.sv-li { width:32px; height:32px; color:#000000; }
+.sv-li-hot { width:32px; height:32px; color:#BE185D; }
+.sv-li-later { width:32px; height:32px; color:#5C5C5C; }
+.sv-lt { font-size:24px; font-weight:700; margin:0; color:#000000; }
+.sv-lt-later { font-size:24px; margin:0; color:#5C5C5C; }
+.sv-arrow { width:144px; height:40px; margin-top:250px; }
+
+/* build pipeline */
+.bp { position:relative; width:1664px; height:608px; margin-top:40px; }
+.bp-row { position:absolute; left:540px; width:1120px; display:flex; align-items:flex-start; gap:24px; }
+.bp-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:32px; font-weight:700; line-height:1.2; margin:0; color:#BE185D; width:48px; }
+.bp-text { display:flex; flex-direction:column; gap:4px; width:1040px; }
+
+/* system design */
+.sd-row { display:flex; align-items:flex-start; margin-top:40px; }
+.sd-col { width:250px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; margin-top:180px; }
+.sd-dot { position:relative; width:140px; height:140px; }
+.sd-ring { position:absolute; left:0; top:0; width:140px; height:140px; background:#FFFFFF; border:4px solid #000000; box-sizing:border-box; }
+.sd-ring-hot { position:absolute; left:0; top:0; width:140px; height:140px; background:#F0408C; border:4px solid #000000; box-sizing:border-box; }
+.sd-ring-dark { position:absolute; left:0; top:0; width:140px; height:140px; background:#000000; border:4px solid #000000; box-sizing:border-box; }
+.sd-icon { position:absolute; left:38px; top:38px; width:64px; height:64px; color:#000000; }
+.sd-icon-light { position:absolute; left:38px; top:38px; width:64px; height:64px; color:#FFFFFF; }
+.sd-link { width:70px; height:0; margin-top:250px; color:#000000; border-width:4px; }
+.sd-fan { width:150px; height:500px; }
+.sd-stack { display:flex; flex-direction:column; gap:40px; }
+.sd-item { display:flex; align-items:center; gap:24px; }
+.sd-text { width:380px; display:flex; flex-direction:column; gap:4px; }
+
+/* how it works */
+.hw-row { display:flex; gap:80px; margin-top:40px; align-items:flex-start; }
+.mock { position:relative; width:900px; height:560px; }
+.mock-label { position:absolute; top:70px; font-size:24px; font-weight:700; margin:0; color:#5C5C5C; }
+.mock-chip { position:absolute; left:630px; top:325px; width:220px; text-align:center; font-size:24px; font-weight:700; margin:0; color:#000000; }
+.hw-steps { width:684px; display:flex; flex-direction:column; gap:36px; }
+.hw-step { display:flex; gap:20px; align-items:flex-start; }
+.hw-text { display:flex; flex-direction:column; gap:6px; width:616px; }
+
+/* knowledge loop */
+.loop { position:relative; width:1664px; height:600px; margin-top:24px; }
+.lp { position:absolute; display:flex; flex-direction:column; gap:6px; }
+.lp-r { text-align:right; }
+.loop-icon { position:absolute; width:56px; height:56px; color:#000000; }
+.loop-mid { position:absolute; left:672px; top:256px; width:320px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+
+.loop-list { position:absolute; left:700px; top:16px; width:964px; display:flex; flex-direction:column; }
+.loop-row { display:flex; align-items:center; gap:28px; padding:18px 0; border-bottom:2px solid #E6E6E6; }
+.loop-li { width:44px; height:44px; color:#000000; }
+.loop-li-hot { width:44px; height:44px; color:#BE185D; }
+.loop-text { display:flex; flex-direction:column; gap:4px; width:880px; }
+
+/* architecture 3d */
+.ax { position:relative; width:1664px; height:580px; margin-top:24px; }
+.ax-icon { position:absolute; width:56px; height:56px; color:#000000; }
+.ax-icon-s { position:absolute; width:48px; height:48px; color:#000000; }
+.ax-icon-s-light { position:absolute; width:48px; height:48px; color:#FFFFFF; }
+.ax-label { position:absolute; display:flex; flex-direction:column; gap:4px; }
+.ax-sync { position:absolute; left:500px; top:542px; width:660px; text-align:center; font-size:24px; font-weight:700; margin:0; color:#BE185D; }
+
+/* method */
+.flow { display:flex; align-items:flex-start; margin-top:96px; }
+.step { width:260px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+.node { position:relative; width:180px; height:180px; margin-bottom:12px; }
+.node-ring { position:absolute; left:0; top:0; width:180px; height:180px; background:#FFFFFF; border:4px solid #000000; box-sizing:border-box; }
+.node-ring-hot { position:absolute; left:0; top:0; width:180px; height:180px; background:#F0408C; border:4px solid #000000; box-sizing:border-box; }
+.node-icon { position:absolute; left:54px; top:54px; width:72px; height:72px; color:#000000; }
+.flow-link { width:91px; height:0; margin-top:90px; color:#000000; border-width:4px; }
+.method-note { margin-top:auto; }
+
+/* architecture */
+.arch { position:relative; width:1664px; height:600px; margin-top:40px; }
+.arch-icon { position:absolute; width:72px; height:72px; color:#000000; }
+.arch-icon-light { position:absolute; width:72px; height:72px; color:#FFFFFF; }
+.arch-label { position:absolute; top:490px; display:flex; flex-direction:column; gap:8px; }
+
+/* solution */
+.graph { position:relative; width:1664px; height:400px; margin-top:40px; }
+.graph-label { position:absolute; top:0; width:420px; font-family:'Space Grotesk', Arial, sans-serif; font-size:32px; font-weight:700; margin:0; color:#000000; }
+.stat-row { display:flex; gap:140px; margin-top:24px; align-items:flex-end; }
+.stat { display:flex; flex-direction:column; gap:8px; }
+
+/* close */
+.close-row { display:flex; align-items:center; justify-content:space-between; flex:1; }
+.close-text { width:940px; display:flex; flex-direction:column; gap:32px; }
+.close-art { width:640px; height:500px; }
+
+</style></head><body>
+<section id="cover" data-transition="fade">
+<div class="cover-row">
+<div class="cover-text">
+<p class="eyebrow rise" style="--i:0">Project EXHIBITION 2: group 48</p>
+<h1 class="cover-h rise" style="--i:1">Tessera</h1>
+<p class="cover-sub rise" style="--i:2">A SaaS that gives second brain to your AI conversations.</p>
+<p class="body rise" style="--i:3">Chat with any AI model. Keep every idea as linked notes.</p>
+</div>
+<svg class="cover-art rise" style="--i:1" aria-label="An isometric mosaic of tiles rising like a skyline in pink, black and white, linked by a knowledge graph across their tops, with one new pink tile floating down into an empty slot" width="760" height="760" viewBox="0 -120 760 760" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="380,169 450,204 380,239 310,204" fill="#FFFFFF"/>
+<polygon points="310,204 380,239 380,255 310,220" fill="#E3E3E3"/>
+<polygon points="380,239 450,204 450,220 380,255" fill="#BDBDBD"/>
+<polygon points="454,206 524,241 454,276 384,241" fill="#FFFFFF"/>
+<polygon points="384,241 454,276 454,292 384,257" fill="#E3E3E3"/>
+<polygon points="454,276 524,241 524,257 454,292" fill="#BDBDBD"/>
+<polygon points="306,206 376,241 306,276 236,241" fill="#FFFFFF"/>
+<polygon points="236,241 306,276 306,292 236,257" fill="#E3E3E3"/>
+<polygon points="306,276 376,241 376,257 306,292" fill="#BDBDBD"/>
+<polygon points="528,243 598,278 528,313 458,278" fill="#FFFFFF"/>
+<polygon points="458,278 528,313 528,329 458,294" fill="#E3E3E3"/>
+<polygon points="528,313 598,278 598,294 528,329" fill="#BDBDBD"/>
+<polygon points="380,243 450,278 380,313 310,278" fill="#FFFFFF"/>
+<polygon points="310,278 380,313 380,329 310,294" fill="#E3E3E3"/>
+<polygon points="380,313 450,278 450,294 380,329" fill="#BDBDBD"/>
+<polygon points="232,243 302,278 232,313 162,278" fill="#FFFFFF"/>
+<polygon points="162,278 232,313 232,329 162,294" fill="#E3E3E3"/>
+<polygon points="232,313 302,278 302,294 232,329" fill="#BDBDBD"/>
+</g>
+<polygon points="602,296 672,331 602,366 532,331" fill="#FFFFFF" stroke="#F0408C" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"/>
+<g stroke="#9A9A9A" stroke-width="2" stroke-dasharray="4 8">
+<line x1="532" y1="90" x2="532" y2="328"/>
+<line x1="672" y1="90" x2="672" y2="328"/>
+<line x1="602" y1="125" x2="602" y2="363"/>
+</g>
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="384,141 454,176 454,366 384,331" fill="#F0408C"/>
+<polygon points="454,176 524,141 524,331 454,366" fill="#BE185D"/>
+<polygon points="454,106 524,141 454,176 384,141" fill="#FF7EB6"/>
+<polygon points="236,181 306,216 306,366 236,331" fill="#F0408C"/>
+<polygon points="306,216 376,181 376,331 306,366" fill="#BE185D"/>
+<polygon points="306,146 376,181 306,216 236,181" fill="#FF7EB6"/>
+<polygon points="88,231 158,266 158,366 88,331" fill="#000000"/>
+<polygon points="158,266 228,231 228,331 158,366" fill="#333333"/>
+<polygon points="158,196 228,231 158,266 88,231" fill="#1F1F1F"/>
+<polygon points="458,258 528,293 528,403 458,368" fill="#000000"/>
+<polygon points="528,293 598,258 598,368 528,403" fill="#333333"/>
+<polygon points="528,223 598,258 528,293 458,258" fill="#1F1F1F"/>
+<polygon points="310,298 380,333 380,403 310,368" fill="#E3E3E3"/>
+<polygon points="380,333 450,298 450,368 380,403" fill="#BDBDBD"/>
+<polygon points="380,263 450,298 380,333 310,298" fill="#FFFFFF"/>
+<polygon points="162,352 232,387 232,403 162,368" fill="#E3E3E3"/>
+<polygon points="232,387 302,352 302,368 232,403" fill="#BDBDBD"/>
+<polygon points="232,317 302,352 232,387 162,352" fill="#FFFFFF"/>
+<polygon points="384,389 454,424 454,440 384,405" fill="#E3E3E3"/>
+<polygon points="454,424 524,389 524,405 454,440" fill="#BDBDBD"/>
+<polygon points="454,354 524,389 454,424 384,389" fill="#FFFFFF"/>
+<polygon points="236,389 306,424 306,440 236,405" fill="#E3E3E3"/>
+<polygon points="306,424 376,389 376,405 306,440" fill="#BDBDBD"/>
+<polygon points="306,354 376,389 306,424 236,389" fill="#FFFFFF"/>
+<polygon points="310,426 380,461 380,477 310,442" fill="#E3E3E3"/>
+<polygon points="380,461 450,426 450,442 380,477" fill="#BDBDBD"/>
+<polygon points="380,391 450,426 380,461 310,426" fill="#FFFFFF"/>
+<polygon points="532,71 602,106 602,122 532,87" fill="#F0408C"/>
+<polygon points="602,106 672,71 672,87 602,122" fill="#BE185D"/>
+<polygon points="602,36 672,71 602,106 532,71" fill="#FF7EB6"/>
+</g>
+<g stroke="#000000" stroke-width="3" fill="none">
+<line x1="158" y1="231" x2="306" y2="181"/>
+<line x1="306" y1="181" x2="454" y2="141"/>
+<line x1="306" y1="181" x2="380" y2="298"/>
+<line x1="380" y1="298" x2="528" y2="258"/>
+<line x1="454" y1="141" x2="528" y2="258"/>
+</g>
+<line x1="454" y1="141" x2="602" y2="71" stroke="#F0408C" stroke-width="4" stroke-dasharray="10 7"/>
+<g fill="#FFFFFF" stroke="#000000" stroke-width="3">
+<ellipse cx="158" cy="231" rx="14" ry="8"/>
+<ellipse cx="306" cy="181" rx="14" ry="8"/>
+<ellipse cx="454" cy="141" rx="14" ry="8"/>
+<ellipse cx="380" cy="298" rx="14" ry="8"/>
+<ellipse cx="528" cy="258" rx="14" ry="8"/>
+</g>
+<ellipse cx="602" cy="71" rx="18" ry="10" fill="#000000"/>
+</svg>
+</div>
+<p class="foot foot-l">Parth Pancholi, Arun Kumar, Aditi Sahu, Prince Mahar, Aditya Dev</p>
+
+</section>
+
+<section id="problem" data-transition="fade">
+<p class="eyebrow">01 · Problem identification</p>
+<h2 class="title">Great AI conversations scroll away.</h2>
+<div class="prob-row">
+<div class="prob-stat rise" style="--i:1">
+<p class="big">900M</p>
+<p class="body strong">people use ChatGPT every week.</p>
+<p class="body">What they learn ends up buried in chat history, unlinked and hard to find again.</p>
+<p class="small muted">Source: TechCrunch, Feb 2026</p>
+</div>
+<div class="chart rise" style="--i:2">
+<p class="h3" style="position:absolute; left:0; top:0; width:700px;">Memory left without review</p>
+<svg style="position:absolute; left:0; top:60px;" aria-label="Line chart of the forgetting curve: retention falls from 100% to 58% after 20 minutes, 44% after 1 hour, 34% after 1 day and 21% after 31 days" width="1008" height="440" viewBox="0 0 1008 440" xmlns="http://www.w3.org/2000/svg">
+<polygon points="50,20 180,183.8 309,238.4 439,269.6 569,277.4 698,300.8 828,312.5 958,328.1 958,410 50,410" fill="#F0F0F0"/>
+<line x1="30" y1="410" x2="1000" y2="410" stroke="#000000" stroke-width="2"/>
+<polyline points="50,20 180,183.8 309,238.4 439,269.6 569,277.4 698,300.8 828,312.5 958,328.1" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#FFFFFF" stroke="#000000" stroke-width="4">
+<circle cx="50" cy="20" r="9"/>
+<circle cx="180" cy="183.8" r="9"/>
+<circle cx="309" cy="238.4" r="9"/>
+<circle cx="439" cy="269.6" r="9"/>
+<circle cx="569" cy="277.4" r="9"/>
+<circle cx="698" cy="300.8" r="9"/>
+<circle cx="828" cy="312.5" r="9"/>
+</g>
+<circle cx="958" cy="328.1" r="14" fill="#F0408C" stroke="#000000" stroke-width="4"/>
+</svg>
+<p class="small strong" style="position:absolute; left:74px; top:64px; width:120px;">100%</p>
+<p class="body strong accent" style="position:absolute; left:558px; top:250px; width:400px; text-align:right;">21% left after a month</p>
+<p class="small" style="position:absolute; left:10px; top:486px; width:80px; text-align:center;">0</p>
+<p class="small" style="position:absolute; left:140px; top:486px; width:80px; text-align:center;">20m</p>
+<p class="small" style="position:absolute; left:269px; top:486px; width:80px; text-align:center;">1h</p>
+<p class="small" style="position:absolute; left:399px; top:486px; width:80px; text-align:center;">9h</p>
+<p class="small" style="position:absolute; left:529px; top:486px; width:80px; text-align:center;">1d</p>
+<p class="small" style="position:absolute; left:658px; top:486px; width:80px; text-align:center;">2d</p>
+<p class="small" style="position:absolute; left:788px; top:486px; width:80px; text-align:center;">6d</p>
+<p class="small" style="position:absolute; left:918px; top:486px; width:80px; text-align:center;">31d</p>
+<p class="small muted" style="position:absolute; left:0; top:528px; width:900px;">Ebbinghaus retention curve (1885)</p>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">02</p>
+
+</section>
+
+<section id="literature" data-transition="fade">
+<p class="eyebrow">02 · Literature survey</p>
+<h2 class="title">Today’s tools solve half the problem.</h2>
+<div class="lit-row">
+<div class="bars rise" style="--i:1">
+<svg style="position:absolute; left:0; top:0;" aria-label="3D bar chart of native features out of four: ChatGPT 1, Obsidian 2, Notion AI 2, Tessera 4" width="760" height="490" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="482" x2="740" y2="482" stroke="#000000" stroke-width="2"/>
+<g fill="none" stroke="#9A9A9A" stroke-width="2" stroke-dasharray="8 8">
+<polygon points="110,52 166,80 110,108 54,80"/>
+<line x1="54" y1="80" x2="54" y2="350"/>
+<line x1="166" y1="80" x2="166" y2="350"/>
+<polygon points="290,52 346,80 290,108 234,80"/>
+<line x1="234" y1="80" x2="234" y2="260"/>
+<line x1="346" y1="80" x2="346" y2="260"/>
+<polygon points="470,52 526,80 470,108 414,80"/>
+<line x1="414" y1="80" x2="414" y2="260"/>
+<line x1="526" y1="80" x2="526" y2="260"/>
+</g>
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="54,350 110,378 110,468 54,440" fill="#BDBDBD"/>
+<polygon points="110,378 166,350 166,440 110,468" fill="#8C8C8C"/>
+<polygon points="110,322 166,350 110,378 54,350" fill="#E6E6E6"/>
+<polygon points="234,260 290,288 290,468 234,440" fill="#BDBDBD"/>
+<polygon points="290,288 346,260 346,440 290,468" fill="#8C8C8C"/>
+<polygon points="290,232 346,260 290,288 234,260" fill="#E6E6E6"/>
+<polygon points="414,260 470,288 470,468 414,440" fill="#BDBDBD"/>
+<polygon points="470,288 526,260 526,440 470,468" fill="#8C8C8C"/>
+<polygon points="470,232 526,260 470,288 414,260" fill="#E6E6E6"/>
+<polygon points="594,80 650,108 650,468 594,440" fill="#F0408C"/>
+<polygon points="650,108 706,80 706,440 650,468" fill="#BE185D"/>
+<polygon points="650,52 706,80 650,108 594,80" fill="#FF7EB6"/>
+</g>
+</svg>
+<p class="small strong" style="position:absolute; left:25px; top:500px; width:170px; text-align:center;">ChatGPT</p>
+<p class="small muted" style="position:absolute; left:25px; top:534px; width:170px; text-align:center;">1 of 4</p>
+<p class="small strong" style="position:absolute; left:205px; top:500px; width:170px; text-align:center;">Obsidian</p>
+<p class="small muted" style="position:absolute; left:205px; top:534px; width:170px; text-align:center;">2 of 4</p>
+<p class="small strong" style="position:absolute; left:385px; top:500px; width:170px; text-align:center;">Notion AI</p>
+<p class="small muted" style="position:absolute; left:385px; top:534px; width:170px; text-align:center;">2 of 4</p>
+<p class="small strong accent" style="position:absolute; left:565px; top:500px; width:170px; text-align:center;">Tessera</p>
+<p class="small strong accent" style="position:absolute; left:565px; top:534px; width:170px; text-align:center;">4 of 4</p>
+</div>
+<div class="matrix rise" style="--i:2">
+<div class="mx">
+<p class="mh mh-first">Native feature</p>
+<p class="mh">GPT</p>
+<p class="mh">Obsidian</p>
+<p class="mh">Notion</p>
+<p class="mh accent">Tessera</p>
+<p class="mf">Linked notes</p>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><x-icon name="Check" class="mc-tick"></x-icon></div>
+<div class="mc"><x-icon name="Check" class="mc-tick"></x-icon></div>
+<div class="mc"><x-icon name="Check" class="mc-tick-hot"></x-icon></div>
+<p class="mf">Graph view</p>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><x-icon name="Check" class="mc-tick"></x-icon></div>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><x-icon name="Check" class="mc-tick-hot"></x-icon></div>
+<p class="mf">Built-in AI chat</p>
+<div class="mc"><x-icon name="Check" class="mc-tick"></x-icon></div>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><x-icon name="Check" class="mc-tick"></x-icon></div>
+<div class="mc"><x-icon name="Check" class="mc-tick-hot"></x-icon></div>
+<p class="mf">Chat saved as notes</p>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><p class="mc-no">–</p></div>
+<div class="mc"><x-icon name="Check" class="mc-tick-hot"></x-icon></div>
+</div>
+<p class="small muted" style="margin-top:28px;">Native features only, plugins excluded. Check marks mean yes; a dash means no.</p>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">03</p>
+
+</section>
+
+<section id="objectives" data-transition="fade">
+<p class="eyebrow">03 · Objectives</p>
+<h2 class="title">Four goals, built into the design.</h2>
+<div class="obj-row">
+<div class="obj rise" style="--i:1">
+<p class="obj-num">01</p>
+<p class="h3">Capture</p>
+<p class="small">Save the ideas from every AI chat as notes.</p>
+</div>
+<div class="obj rise" style="--i:2">
+<p class="obj-num">02</p>
+<p class="h3">Connect</p>
+<p class="small">Link notes to each other with [[wikilinks]].</p>
+</div>
+<div class="obj rise" style="--i:3">
+<p class="obj-num">03</p>
+<p class="h3">Visualise</p>
+<p class="small">Show the vault as a graph of clusters and gaps.</p>
+</div>
+<div class="obj rise" style="--i:4">
+<p class="obj-num">04</p>
+<p class="h3">Stay open</p>
+<p class="small">Plain markdown files and any AI model.</p>
+</div>
+</div>
+<p class="kpi-label">Success targets</p>
+<div class="kpi-row">
+<div class="kpi">
+<p class="big accent">100%</p>
+<p class="small">of AI replies saved as notes, with nothing lost when a chat ends</p>
+</div>
+<div class="kpi">
+<p class="big">0</p>
+<p class="small">copy-paste steps between the chat and the vault</p>
+</div>
+<div class="kpi">
+<p class="big">≥ 2</p>
+<p class="small">links for every new note, so no idea sits alone</p>
+</div>
+<div class="kpi">
+<p class="big">&lt; 3 s</p>
+<p class="small">from an AI reply to its notes appearing in the graph</p>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">04</p>
+
+</section>
+
+<section id="scope" data-transition="fade">
+<p class="eyebrow">03 · Scope</p>
+<h2 class="title">What version 1 covers, and what comes next.</h2>
+<div class="sv-row">
+<div class="sv-col rise" style="--i:1">
+<div class="sv-head">
+<p class="h3">Version 1</p>
+<p class="sv-tag">Built now</p>
+</div>
+<div class="sv-art">
+<svg style="position:absolute; left:0; top:0;" aria-label="Solid 3D mosaic of four tiles on a base: markdown vault, wikilinks, graph and AI chat" width="760" height="300" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="130,150 380,275 380,297 130,172" fill="#CFCFCF"/>
+<polygon points="380,275 630,150 630,172 380,297" fill="#A8A8A8"/>
+<polygon points="380,25 630,150 380,275 130,150" fill="#F2F2F2"/>
+<polygon points="270,70 380,125 380,147 270,92" fill="#CFCFCF"/>
+<polygon points="380,125 490,70 490,92 380,147" fill="#A8A8A8"/>
+<polygon points="380,15 490,70 380,125 270,70" fill="#FFFFFF"/>
+<polygon points="386,128 496,183 496,205 386,150" fill="#CFCFCF"/>
+<polygon points="496,183 606,128 606,150 496,205" fill="#A8A8A8"/>
+<polygon points="496,73 606,128 496,183 386,128" fill="#FFFFFF"/>
+<polygon points="154,128 264,183 264,205 154,150" fill="#CFCFCF"/>
+<polygon points="264,183 374,128 374,150 264,205" fill="#A8A8A8"/>
+<polygon points="264,73 374,128 264,183 154,128" fill="#FFFFFF"/>
+<polygon points="270,186 380,241 380,263 270,208" fill="#F0408C"/>
+<polygon points="380,241 490,186 490,208 380,263" fill="#BE185D"/>
+<polygon points="380,131 490,186 380,241 270,186" fill="#FF7EB6"/>
+</g>
+</svg>
+<x-icon name="Book" class="sv-icon" style="left:356px; top:46px;"></x-icon>
+<x-icon name="Link" class="sv-icon" style="left:472px; top:104px;"></x-icon>
+<x-icon name="Activity" class="sv-icon" style="left:240px; top:104px;"></x-icon>
+<x-icon name="Chat" class="sv-icon" style="left:356px; top:162px;"></x-icon>
+</div>
+<div class="sv-legend">
+<div class="sv-item"><x-icon name="Book" class="sv-li"></x-icon><p class="sv-lt">Markdown vault</p></div>
+<div class="sv-item"><x-icon name="Link" class="sv-li"></x-icon><p class="sv-lt">Wikilinks and backlinks</p></div>
+<div class="sv-item"><x-icon name="Activity" class="sv-li"></x-icon><p class="sv-lt">Interactive graph</p></div>
+<div class="sv-item"><x-icon name="Chat" class="sv-li-hot"></x-icon><p class="sv-lt accent">Multi-model AI chat</p></div>
+</div>
+</div>
+<svg class="sv-arrow rise" style="--i:2" aria-label="Arrow from version 1 to version 2" width="144" height="40" viewBox="0 0 144 40" xmlns="http://www.w3.org/2000/svg">
+<line x1="12" y1="20" x2="112" y2="20" stroke="#F0408C" stroke-width="5" stroke-dasharray="12 10"/>
+<polygon points="134,20 110,8 110,32" fill="#F0408C"/>
+</svg>
+<div class="sv-col rise" style="--i:3">
+<div class="sv-head">
+<p class="h3">Version 2</p>
+<p class="sv-tag-later">Future scope</p>
+</div>
+<div class="sv-art">
+<svg style="position:absolute; left:0; top:0;" aria-label="Dashed outline mosaic of four future tiles: GitHub, Slack, codebase and web clipper" width="760" height="300" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+<polygon points="380,25 630,150 630,172 380,297 130,172 130,150" fill="#FFFFFF" stroke="#F0408C" stroke-width="3" stroke-dasharray="12 10" stroke-linejoin="round"/>
+<g fill="#FFFFFF" stroke="#8C8C8C" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round">
+<polygon points="380,15 490,70 490,92 380,147 270,92 270,70"/>
+<polygon points="496,73 606,128 606,150 496,205 386,150 386,128"/>
+<polygon points="264,73 374,128 374,150 264,205 154,150 154,128"/>
+<polygon points="380,131 490,186 490,208 380,263 270,208 270,186"/>
+</g>
+</svg>
+<x-icon name="Code" class="sv-icon-later" style="left:356px; top:46px;"></x-icon>
+<x-icon name="Chat" class="sv-icon-later" style="left:472px; top:104px;"></x-icon>
+<x-icon name="Database" class="sv-icon-later" style="left:240px; top:104px;"></x-icon>
+<x-icon name="Globe" class="sv-icon-later" style="left:356px; top:162px;"></x-icon>
+</div>
+<div class="sv-legend">
+<div class="sv-item"><x-icon name="Code" class="sv-li-later"></x-icon><p class="sv-lt-later">GitHub integration</p></div>
+<div class="sv-item"><x-icon name="Chat" class="sv-li-later"></x-icon><p class="sv-lt-later">Slack integration</p></div>
+<div class="sv-item"><x-icon name="Database" class="sv-li-later"></x-icon><p class="sv-lt-later">Codebase brain</p></div>
+<div class="sv-item"><x-icon name="Globe" class="sv-li-later"></x-icon><p class="sv-lt-later">Web clipper</p></div>
+</div>
+</div>
+</div>
+<div class="sc-for rise" style="--i:4">
+<x-icon name="Users" class="for-icon"></x-icon>
+<p class="body"><b>Built for</b> students, researchers and anyone learning with AI.</p>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">05</p>
+
+</section>
+
+<section id="build" data-transition="fade">
+<p class="eyebrow">04 · Methodology</p>
+<h2 class="title">Five layers, built in order.</h2>
+<div class="bp">
+<svg class="rise" style="position:absolute; left:0; top:0; --i:0;" aria-label="Isometric stack of five layers: frontend on top, then backend, the AI layer, system design, and testing and deployment at the base" width="408" height="608" viewBox="-4 -4 408 608" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="20,474 200,564 200,600 20,510" fill="#CFCFCF"/>
+<polygon points="200,564 380,474 380,510 200,600" fill="#A8A8A8"/>
+<polygon points="200,384 380,474 200,564 20,474" fill="#F2F2F2"/>
+<polygon points="20,378 200,468 200,504 20,414" fill="#000000"/>
+<polygon points="200,468 380,378 380,414 200,504" fill="#333333"/>
+<polygon points="200,288 380,378 200,468 20,378" fill="#1F1F1F"/>
+<polygon points="20,282 200,372 200,408 20,318" fill="#F0408C"/>
+<polygon points="200,372 380,282 380,318 200,408" fill="#BE185D"/>
+<polygon points="200,192 380,282 200,372 20,282" fill="#FF7EB6"/>
+<polygon points="20,186 200,276 200,312 20,222" fill="#B0B0B0"/>
+<polygon points="200,276 380,186 380,222 200,312" fill="#8C8C8C"/>
+<polygon points="200,96 380,186 200,276 20,186" fill="#D9D9D9"/>
+<polygon points="20,90 200,180 200,216 20,126" fill="#E6E6E6"/>
+<polygon points="200,180 380,90 380,126 200,216" fill="#BDBDBD"/>
+<polygon points="200,0 380,90 200,180 20,90" fill="#FFFFFF"/>
+</g>
+</svg>
+<svg class="rise" style="position:absolute; left:400px; top:0; --i:1;" aria-label="Leader lines from each layer to its description" width="120" height="608" viewBox="0 0 120 608" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#000000" stroke-width="2" stroke-dasharray="6 6">
+<line x1="0" y1="116" x2="104" y2="116"/>
+<line x1="0" y1="212" x2="104" y2="212"/>
+<line x1="0" y1="308" x2="104" y2="308"/>
+<line x1="0" y1="404" x2="104" y2="404"/>
+<line x1="0" y1="500" x2="104" y2="500"/>
+</g>
+<g fill="#F0408C" stroke="#000000" stroke-width="2">
+<circle cx="108" cy="116" r="8"/>
+<circle cx="108" cy="212" r="8"/>
+<circle cx="108" cy="308" r="8"/>
+<circle cx="108" cy="404" r="8"/>
+<circle cx="108" cy="500" r="8"/>
+</g>
+</svg>
+<div class="bp-row rise" style="top:76px; --i:1;">
+<p class="bp-num">01</p>
+<div class="bp-text"><p class="h3">Frontend</p><p class="small">React, TypeScript, Tailwind and Vite: vault editor, graph canvas and chat.</p></div>
+</div>
+<div class="bp-row rise" style="top:172px; --i:2;">
+<p class="bp-num">02</p>
+<div class="bp-text"><p class="h3">Backend</p><p class="small">Node and Express API with auth, workspaces, Postgres and file storage.</p></div>
+</div>
+<div class="bp-row rise" style="top:268px; --i:3;">
+<p class="bp-num">03</p>
+<div class="bp-text"><p class="h3 accent">AI layer: agent with RAG</p><p class="small">The agent searches your notes (RAG), answers, then writes and links new notes.</p></div>
+</div>
+<div class="bp-row rise" style="top:364px; --i:4;">
+<p class="bp-num">04</p>
+<div class="bp-text"><p class="h3">System design</p><p class="small">Multi-tenant SaaS with a job queue, caching and real-time sync.</p></div>
+</div>
+<div class="bp-row rise" style="top:460px; --i:5;">
+<p class="bp-num">05</p>
+<div class="bp-text"><p class="h3">Testing and deployment</p><p class="small">Playwright end-to-end tests, CI on every push, containers and monitoring.</p></div>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">06</p>
+
+</section>
+
+<section id="method" data-transition="fade">
+<p class="eyebrow">04 · Methodology</p>
+<h2 class="title">How a chat becomes knowledge.</h2>
+<div class="loop">
+<svg class="rise" style="position:absolute; left:0; top:0; --i:0;" aria-label="A clockwise loop of five steps: ask, retrieve, reason, write, grow, then back to ask" width="620" height="600" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg">
+<circle cx="300" cy="300" r="220" fill="none" stroke="#000000" stroke-width="4"/>
+<g fill="#F0408C">
+<polygon points="0,-12 22,0 0,12" transform="translate(429 122) rotate(36)"/>
+<polygon points="0,-12 22,0 0,12" transform="translate(509 368) rotate(108)"/>
+<polygon points="0,-12 22,0 0,12" transform="translate(300 520) rotate(180)"/>
+<polygon points="0,-12 22,0 0,12" transform="translate(91 368) rotate(252)"/>
+<polygon points="0,-12 22,0 0,12" transform="translate(171 122) rotate(324)"/>
+</g>
+<g fill="#FFFFFF" stroke="#000000" stroke-width="4">
+<circle cx="300" cy="80" r="60"/>
+<circle cx="509" cy="232" r="60"/>
+<circle cx="429" cy="478" r="60"/>
+<circle cx="171" cy="478" r="60"/>
+</g>
+<circle cx="91" cy="232" r="60" fill="#F0408C" stroke="#000000" stroke-width="4"/>
+</svg>
+<x-icon name="Chat" class="loop-icon" style="left:272px; top:52px;"></x-icon>
+<x-icon name="Search" class="loop-icon" style="left:481px; top:204px;"></x-icon>
+<x-icon name="Lightbulb" class="loop-icon" style="left:401px; top:450px;"></x-icon>
+<x-icon name="Book" class="loop-icon" style="left:143px; top:450px;"></x-icon>
+<x-icon name="Activity" class="loop-icon" style="left:63px; top:204px;"></x-icon>
+<div class="loop-mid rise" style="left:140px; --i:1;">
+<p class="h3">Every chat</p>
+<p class="small accent strong">grows the graph</p>
+</div>
+<div class="loop-list">
+<div class="loop-row rise" style="--i:1;">
+<x-icon name="Chat" class="loop-li"></x-icon>
+<div class="loop-text"><p class="h3"><span class="accent">01</span> Ask</p><p class="small">You ask a question in your workspace.</p></div>
+</div>
+<div class="loop-row rise" style="--i:2;">
+<x-icon name="Search" class="loop-li"></x-icon>
+<div class="loop-text"><p class="h3"><span class="accent">02</span> Retrieve</p><p class="small">RAG pulls the most relevant notes from your vault.</p></div>
+</div>
+<div class="loop-row rise" style="--i:3;">
+<x-icon name="Lightbulb" class="loop-li"></x-icon>
+<div class="loop-text"><p class="h3"><span class="accent">03</span> Reason</p><p class="small">The agent plans, calls the model and answers.</p></div>
+</div>
+<div class="loop-row rise" style="--i:4;">
+<x-icon name="Book" class="loop-li"></x-icon>
+<div class="loop-text"><p class="h3"><span class="accent">04</span> Write</p><p class="small">New concepts become markdown notes with links.</p></div>
+</div>
+<div class="loop-row rise" style="--i:5;">
+<x-icon name="Activity" class="loop-li-hot"></x-icon>
+<div class="loop-text"><p class="h3"><span class="accent">05</span> Grow</p><p class="small">The graph updates live on every device.</p></div>
+</div>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">07</p>
+
+</section>
+
+<section id="system" data-transition="fade">
+<p class="eyebrow">05 · Proposed solution</p>
+<h2 class="title">The SaaS architecture at a glance.</h2>
+<div class="ax">
+<svg class="rise" style="position:absolute; left:0; top:0; --i:0;" aria-label="3D architecture: web app, API gateway and a pink agent block in a row; the agent fans out to a vector store, an LLM router and a vault store; a dashed pink path returns live updates from the vault to the web app" width="1664" height="540" viewBox="0 0 1664 540" xmlns="http://www.w3.org/2000/svg">
+<path d="M1260 485 C 1260 530, 1220 530, 1140 530 L 60 530 C 30 530, 16 515, 16 490 L 16 272 C 16 256, 22 250, 30 250" fill="none" stroke="#F0408C" stroke-width="4" stroke-dasharray="12 10"/>
+<polygon points="48,250 30,240 30,260" fill="#F0408C"/>
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="50,200 160,255 160,345 50,290" fill="#E6E6E6"/>
+<polygon points="160,255 270,200 270,290 160,345" fill="#BDBDBD"/>
+<polygon points="160,145 270,200 160,255 50,200" fill="#FFFFFF"/>
+<polygon points="410,200 520,255 520,345 410,290" fill="#B0B0B0"/>
+<polygon points="520,255 630,200 630,290 520,345" fill="#8C8C8C"/>
+<polygon points="520,145 630,200 520,255 410,200" fill="#D9D9D9"/>
+<polygon points="750,190 880,255 880,365 750,300" fill="#F0408C"/>
+<polygon points="880,255 1010,190 1010,300 880,365" fill="#BE185D"/>
+<polygon points="880,125 1010,190 880,255 750,190" fill="#FF7EB6"/>
+<polygon points="1180,70 1260,110 1260,160 1180,120" fill="#E6E6E6"/>
+<polygon points="1260,110 1340,70 1340,120 1260,160" fill="#BDBDBD"/>
+<polygon points="1260,30 1340,70 1260,110 1180,70" fill="#FFFFFF"/>
+<polygon points="1180,230 1260,270 1260,320 1180,280" fill="#000000"/>
+<polygon points="1260,270 1340,230 1340,280 1260,320" fill="#333333"/>
+<polygon points="1260,190 1340,230 1260,270 1180,230" fill="#1F1F1F"/>
+<polygon points="1180,390 1260,430 1260,480 1180,440" fill="#E6E6E6"/>
+<polygon points="1260,430 1340,390 1340,440 1260,480" fill="#BDBDBD"/>
+<polygon points="1260,350 1340,390 1260,430 1180,390" fill="#FFFFFF"/>
+</g>
+<g stroke="#000000" stroke-width="4" fill="none">
+<line x1="285" y1="250" x2="392" y2="250"/>
+<line x1="645" y1="250" x2="732" y2="250"/>
+<path d="M1022 250 C 1100 250, 1100 95, 1160 95"/>
+<line x1="1022" y1="250" x2="1160" y2="250"/>
+<path d="M1022 250 C 1100 250, 1100 415, 1160 415"/>
+</g>
+<g fill="#000000">
+<polygon points="404,250 386,240 386,260"/>
+<polygon points="744,250 726,240 726,260"/>
+<polygon points="1176,95 1158,85 1158,105"/>
+<polygon points="1176,250 1158,240 1158,260"/>
+<polygon points="1176,415 1158,405 1158,425"/>
+</g>
+</svg>
+<x-icon name="Globe" class="ax-icon" style="left:132px; top:172px;"></x-icon>
+<x-icon name="Lock" class="ax-icon" style="left:492px; top:172px;"></x-icon>
+<x-icon name="Lightning" class="ax-icon" style="left:852px; top:162px;"></x-icon>
+<x-icon name="Search" class="ax-icon-s" style="left:1236px; top:46px;"></x-icon>
+<x-icon name="Chat" class="ax-icon-s-light" style="left:1236px; top:206px;"></x-icon>
+<x-icon name="Database" class="ax-icon-s" style="left:1236px; top:366px;"></x-icon>
+<div class="ax-label rise" style="left:50px; top:372px; width:260px; --i:1;"><p class="h3">Web app</p><p class="small">Workspace in the browser</p></div>
+<div class="ax-label rise" style="left:410px; top:372px; width:260px; --i:2;"><p class="h3">API gateway</p><p class="small">Auth, workspaces, limits</p></div>
+<div class="ax-label rise" style="left:750px; top:392px; width:300px; --i:3;"><p class="h3 accent">Agent with RAG</p><p class="small">Plans each turn, calls tools</p></div>
+<div class="ax-label rise" style="left:1370px; top:52px; width:294px; --i:4;"><p class="h3">Vector store</p><p class="small">RAG over your notes</p></div>
+<div class="ax-label rise" style="left:1370px; top:212px; width:294px; --i:4;"><p class="h3">LLM router</p><p class="small">Claude, GPT, Gemini, DeepSeek</p></div>
+<div class="ax-label rise" style="left:1370px; top:372px; width:294px; --i:4;"><p class="h3">Vault store</p><p class="small">Postgres and markdown files</p></div>
+<p class="ax-sync rise" style="--i:5">Live graph sync back to every open client</p>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">08</p>
+
+</section>
+
+<section id="solution" data-transition="fade">
+<p class="eyebrow">05 · Proposed solution</p>
+<h2 class="title">How Tessera works for a user.</h2>
+<div class="hw-row">
+<div class="mock rise" style="--i:0">
+<svg style="position:absolute; left:0; top:0;" aria-label="Product mockup: a browser window with a notes list, a knowledge graph with a new pink note, and a chat panel showing a saved-notes badge" width="900" height="560" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="896" height="556" rx="20" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+<line x1="2" y1="60" x2="898" y2="60" stroke="#000000" stroke-width="3"/>
+<g fill="#D9D9D9" stroke="#000000" stroke-width="2">
+<circle cx="36" cy="31" r="8"/>
+<circle cx="64" cy="31" r="8"/>
+<circle cx="92" cy="31" r="8"/>
+</g>
+<rect x="140" y="16" width="400" height="30" rx="15" fill="#F2F2F2"/>
+<line x1="220" y1="60" x2="220" y2="556" stroke="#000000" stroke-width="3"/>
+<line x1="600" y1="60" x2="600" y2="556" stroke="#000000" stroke-width="3"/>
+<g fill="#E6E6E6">
+<rect x="30" y="120" width="150" height="18" rx="9"/>
+<rect x="30" y="170" width="120" height="18" rx="9"/>
+<rect x="30" y="270" width="140" height="18" rx="9"/>
+<rect x="30" y="320" width="110" height="18" rx="9"/>
+<rect x="30" y="370" width="150" height="18" rx="9"/>
+<rect x="30" y="420" width="100" height="18" rx="9"/>
+</g>
+<rect x="30" y="220" width="150" height="18" rx="9" fill="#FF7EB6"/>
+<g stroke="#000000" stroke-width="3">
+<line x1="300" y1="180" x2="420" y2="140"/>
+<line x1="420" y1="140" x2="520" y2="220"/>
+<line x1="300" y1="180" x2="400" y2="280"/>
+<line x1="520" y1="220" x2="400" y2="280"/>
+<line x1="400" y1="280" x2="290" y2="350"/>
+<line x1="400" y1="280" x2="480" y2="400"/>
+<line x1="290" y1="350" x2="380" y2="460"/>
+<line x1="480" y1="400" x2="380" y2="460"/>
+</g>
+<g stroke="#F0408C" stroke-width="4">
+<line x1="540" y1="320" x2="520" y2="220"/>
+<line x1="540" y1="320" x2="480" y2="400"/>
+</g>
+<g fill="#000000">
+<circle cx="300" cy="180" r="12"/>
+<circle cx="420" cy="140" r="12"/>
+<circle cx="520" cy="220" r="12"/>
+<circle cx="400" cy="280" r="12"/>
+<circle cx="290" cy="350" r="12"/>
+<circle cx="480" cy="400" r="12"/>
+<circle cx="380" cy="460" r="12"/>
+</g>
+<circle cx="540" cy="320" r="18" fill="#F0408C" stroke="#000000" stroke-width="3"/>
+<rect x="700" y="110" width="170" height="56" rx="16" fill="#000000"/>
+<rect x="630" y="186" width="240" height="116" rx="16" fill="#F2F2F2"/>
+<g fill="#BDBDBD">
+<rect x="650" y="208" width="190" height="12" rx="6"/>
+<rect x="650" y="234" width="160" height="12" rx="6"/>
+<rect x="650" y="260" width="180" height="12" rx="6"/>
+</g>
+<rect x="630" y="320" width="220" height="44" rx="22" fill="#FF7EB6"/>
+<rect x="620" y="490" width="260" height="44" rx="22" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/>
+</svg>
+<p class="mock-label" style="left:30px; width:170px;">Vault</p>
+<p class="mock-label" style="left:240px; width:200px;">Graph</p>
+<p class="mock-label" style="left:620px; width:70px;">Chat</p>
+<p class="mock-chip">+1 note saved</p>
+</div>
+<div class="hw-steps">
+<div class="hw-step rise" style="--i:1">
+<p class="bp-num">01</p>
+<div class="hw-text"><p class="h3">Sign up</p><p class="small">Create a workspace in the browser. Your vault syncs across devices.</p></div>
+</div>
+<div class="hw-step rise" style="--i:2">
+<p class="bp-num">02</p>
+<div class="hw-text"><p class="h3">Pick a model</p><p class="small">Use the built-in models or bring your own API key.</p></div>
+</div>
+<div class="hw-step rise" style="--i:3">
+<p class="bp-num">03</p>
+<div class="hw-text"><p class="h3">Ask</p><p class="small">The agent searches your notes first, then answers.</p></div>
+</div>
+<div class="hw-step rise" style="--i:4">
+<p class="bp-num">04</p>
+<div class="hw-text"><p class="h3 accent">Keep</p><p class="small">New ideas are saved as linked notes, and the graph updates live.</p></div>
+</div>
+</div>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">09</p>
+
+</section>
+
+<section id="close" data-transition="fade">
+<div class="close-row">
+<div class="close-text">
+<p class="eyebrow rise" style="--i:0">Tessera</p>
+<p class="big rise" style="--i:1">Every chat leaves a trace.</p>
+<p class="body rise" style="--i:2">Tessera turns AI conversations into a knowledge graph you keep.</p>
+<p class="small muted rise" style="--i:3">github.com/pizzaparth/tessera</p>
+</div>
+<svg class="close-art rise" style="--i:1" aria-label="A 3 by 3 mosaic of isometric tiles, two of them raised in pink and one in black" width="640" height="500" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+<polygon points="320,150 420,200 320,250 220,200" fill="#FFFFFF"/>
+<polygon points="220,200 320,250 320,274 220,224" fill="#E3E3E3"/>
+<polygon points="320,250 420,200 420,224 320,274" fill="#BDBDBD"/>
+<polygon points="424,164 524,214 424,264 324,214" fill="#FF7EB6"/>
+<polygon points="324,214 424,264 424,328 324,278" fill="#F0408C"/>
+<polygon points="424,264 524,214 524,278 424,328" fill="#BE185D"/>
+<polygon points="216,204 316,254 216,304 116,254" fill="#FFFFFF"/>
+<polygon points="116,254 216,304 216,328 116,278" fill="#E3E3E3"/>
+<polygon points="216,304 316,254 316,278 216,328" fill="#BDBDBD"/>
+<polygon points="528,258 628,308 528,358 428,308" fill="#FFFFFF"/>
+<polygon points="428,308 528,358 528,382 428,332" fill="#E3E3E3"/>
+<polygon points="528,358 628,308 628,332 528,382" fill="#BDBDBD"/>
+<polygon points="320,258 420,308 320,358 220,308" fill="#FFFFFF"/>
+<polygon points="220,308 320,358 320,382 220,332" fill="#E3E3E3"/>
+<polygon points="320,358 420,308 420,332 320,382" fill="#BDBDBD"/>
+<polygon points="112,258 212,308 112,358 12,308" fill="#1F1F1F"/>
+<polygon points="12,308 112,358 112,382 12,332" fill="#000000"/>
+<polygon points="112,358 212,308 212,332 112,382" fill="#333333"/>
+<polygon points="424,272 524,322 424,372 324,322" fill="#FF7EB6"/>
+<polygon points="324,322 424,372 424,436 324,386" fill="#F0408C"/>
+<polygon points="424,372 524,322 524,386 424,436" fill="#BE185D"/>
+<polygon points="216,312 316,362 216,412 116,362" fill="#FFFFFF"/>
+<polygon points="116,362 216,412 216,436 116,386" fill="#E3E3E3"/>
+<polygon points="216,412 316,362 316,386 216,436" fill="#BDBDBD"/>
+<polygon points="320,366 420,416 320,466 220,416" fill="#FFFFFF"/>
+<polygon points="220,416 320,466 320,490 220,440" fill="#E3E3E3"/>
+<polygon points="320,466 420,416 420,440 320,490" fill="#BDBDBD"/>
+</g>
+</svg>
+</div>
+<p class="foot foot-l">Tessera · Ideation</p>
+<p class="foot foot-r">10</p>
+
+</section>
+
+<script>
+document.querySelectorAll('x-icon').forEach(el => {
+  const p = {"Check":"<path d=\"M20 6 9 17l-5-5\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","Chat":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Search":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","Book":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/>","Activity":"<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>","Link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","Code":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","Lightning":"<path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"/>"}[el.getAttribute('name')] || '';
+  el.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  if (getComputedStyle(el).position === 'static') el.style.display = 'block';
+});
+document.querySelectorAll('x-shape').forEach(el => { el.style.display='block'; if (el.getAttribute('kind')==='ellipse') el.style.borderRadius='50%'; });
+document.querySelectorAll('x-connector').forEach(el => {
+  const c = getComputedStyle(el).color;
+  el.style.display='block'; el.style.position='relative'; el.style.borderTop='4px solid '+c; el.style.height='0';
+  el.innerHTML='<span style="position:absolute;right:-2px;top:-12px;width:0;height:0;border-left:16px solid '+c+';border-top:10px solid transparent;border-bottom:10px solid transparent"></span>';
+});</script>
+</body></html>

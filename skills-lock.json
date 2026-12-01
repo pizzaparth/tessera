@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "skills": {
+    "frontend-design": {
+      "source": "block/agent-skills",
+      "sourceType": "github",
+      "skillPath": "frontend-design/SKILL.md",
+      "computedHash": "1584cdfca1fdac882beeeafeaa6fe81af61e391e93b9c1576e99e621aa74171e"
+    }
+  }
+}
